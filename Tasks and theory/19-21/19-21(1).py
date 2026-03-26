@@ -4,13 +4,10 @@ print("Задание 19")
 def F1(x, p):
     if x >= 46 and p == 3:
         return 1
-
     elif x < 46 and p == 3:
         return 0
-
     elif x >= 46:
         return 0
-
     else:
         if p % 2 != 0:
             return all([F1(x + 1, p + 1), F1(x * 3, p + 1)])  # может быть и any если не при любых ходах

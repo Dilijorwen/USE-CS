@@ -35,7 +35,7 @@ def find_divs(n, u):
             # добавляем его пару после корня
             a.append(n // i)
     # Возвращаем сортированный массив делителей
-    return sorted(set(a))
+    return sorted(set(a)) # [1, 2, 4, 8, 16]
 
 # Проверка на простое число (2, 3, 5, 7, 11, ...)
 def is_prime(n):
@@ -47,15 +47,15 @@ def is_prime(n):
     return 1
 
 
-# for n in range(20 ** 6, 3*10**6 +1):
-#     a = find_divs(n, 1)
-#     ln = len(a)
-#     c = 0
-#     for i in range(ln//2):
-#         if a[ln-1-i] - a[i] <= 115:
-#             c += 1
-#     if ln % 2 != 0:
-#         c += 1
-#
-#     if c >= 3:
-#         print(n)
+for n in range(20 ** 6, 3*10**6 +1):
+    a = find_divs(n, 1)
+    ln = len(a)
+    c = 0
+    for i in range(ln//2):
+        if a[ln-1-i] - a[i] <= 115:
+            c += 1
+    if ln % 2 != 0:
+        c += 1
+
+    if c >= 3:
+        print(n)

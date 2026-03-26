@@ -3,7 +3,7 @@ from itertools import *
 s = '01234567'
 c = 0
 for x in permutations(s): # permutations 'перестановка', product 'перебор'
-    for x in product(s, repeat=n):
+    # for x in product(s, repeat=n):
     a = ''.join(x)
     if a[0] != "0" and a.count("4") == 2:
         z = a.replace("4", "x")

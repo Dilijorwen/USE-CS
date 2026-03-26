@@ -32,4 +32,7 @@ def to_base(num, base):
         digit = num % base
         result = digits[digit] + result
         num //= base
-    return result
+    if result == "":
+        return "0"
+    else:
+        return result

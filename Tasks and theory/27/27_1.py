@@ -1,11 +1,19 @@
-f = open("A.txt", "r")
+f = open("A.txt")
 data = []
+clusters = [[], [], [], [], [], ]
 for line in f:
     x, y = [float(x) for x in line.replace(",", ".").split()]
     data.append((x, y))
 
+    # ниже прописываются условия нахождения кластеров
+    if y > 3 and x < 0:
+        clusters[0].append((x,y))
+    elif y > 3 and x > 0:
+        clusters[1].append((x,y))
+    else:
+        clusters[2].append((x,y))
+    data.append((x, y))
 
-# print(data)
 
 def dist(p0, p1):
     x1, y1 = p0
@@ -26,8 +34,8 @@ def get_cluster(p0, data):
         return []
     cluster = [p0]
     data.remove(p0)
-    neighbors = [p for p in data if dist(p0, p) < 1]
-    for neighbor in neighbors[:]:
+    neighbors = [p for p in data if dist(p0, p) < 0.5]
+    for neighbor in neighbors:
         subcluster = get_cluster(neighbor, data)
         cluster.extend(subcluster)
     return cluster
@@ -38,8 +46,8 @@ while data:
     clusters.append(cluster)
 
 print([len(cl) for cl in clusters])
-del clusters[2:9] # Удаляем аномалии
-print([len(cl) for cl in clusters])
+# del clusters[2:9] # Удаляем аномалии
+# print([len(cl) for cl in clusters])
 # del clusters[3]
 
 centers = [center(cl) for cl in clusters]
